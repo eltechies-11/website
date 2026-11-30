@@ -35,61 +35,39 @@ export function Process() {
           />
         </Reveal>
 
-        {/* Mobile / tablet: vertical timeline */}
-        <ol className="mt-8 space-y-4 sm:mt-10 lg:hidden">
+        {/* Single semantic list — responsive styles handle mobile vs desktop. */}
+        <ol className="relative mt-8 space-y-4 sm:mt-10 lg:mt-10 lg:grid lg:grid-cols-4 lg:gap-5 lg:space-y-0">
+          <div
+            className="process-line pointer-events-none absolute left-[12.5%] right-[12.5%] top-[1.75rem] hidden h-px lg:block"
+            aria-hidden="true"
+          />
+
           {process.steps.map((step, index) => {
             const Icon = icons[step.icon];
             const isLast = index === lastIndex;
+
             return (
-              <Reveal key={step.number} delayMs={index * 90}>
-                <li className="group relative flex gap-4">
+              <Reveal key={step.number} delayMs={index * 90} className="h-full">
+                <li className="group relative flex h-full gap-4 lg:flex-col">
                   {!isLast ? (
                     <span
-                      className="pointer-events-none absolute bottom-[-1rem] left-[1.625rem] top-[3.25rem] w-px -translate-x-1/2 bg-gradient-to-b from-cyan/45 via-cyan/25 to-blue/35"
+                      className="pointer-events-none absolute bottom-[-1rem] left-[1.625rem] top-[3.25rem] w-px -translate-x-1/2 bg-gradient-to-b from-cyan/45 via-cyan/25 to-blue/35 lg:hidden"
                       aria-hidden="true"
                     />
                   ) : null}
-                  <div className="relative z-10 flex shrink-0 flex-col items-center">
-                    <span className="inline-flex h-[3.25rem] w-[3.25rem] items-center justify-center rounded-2xl border border-cyan/30 bg-navy-elevated text-cyan shadow-[0_0_24px_rgba(0,209,255,0.12)] transition duration-300 group-hover:scale-105 group-hover:border-cyan/55 group-hover:bg-cyan/10 group-hover:shadow-[0_0_28px_rgba(0,209,255,0.28)]">
-                      <Icon className="h-5 w-5" aria-hidden="true" />
-                    </span>
-                  </div>
-                  <article className="min-w-0 flex-1 rounded-2xl border border-fg/10 bg-navy-elevated/70 p-4 transition duration-300 group-hover:-translate-y-0.5 group-hover:border-cyan/30 group-hover:bg-navy-elevated sm:p-5">
-                    <div className="flex items-center gap-2">
-                      <span className="font-mono text-xs font-semibold tracking-[0.18em] text-cyan">
-                        {step.number}
-                      </span>
-                      <span className="h-px flex-1 bg-gradient-to-r from-cyan/30 to-transparent" />
-                    </div>
-                    <h3 className="mt-2 text-lg font-semibold tracking-tight text-fg">
-                      {step.title}
-                    </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-fg/60">
-                      {step.description}
-                    </p>
-                  </article>
-                </li>
-              </Reveal>
-            );
-          })}
-        </ol>
 
-        {/* Desktop: connected horizontal steps */}
-        <ol className="relative mt-10 hidden lg:grid lg:grid-cols-4 lg:gap-5">
-          {/* Line only between first and last icon centers — not past the last step */}
-          <div
-            className="process-line pointer-events-none absolute left-[12.5%] right-[12.5%] top-[1.75rem] h-px"
-            aria-hidden="true"
-          />
-          {process.steps.map((step, index) => {
-            const Icon = icons[step.icon];
-            return (
-              <Reveal key={step.number} delayMs={index * 100} className="h-full">
-                <li className="group relative flex h-full flex-col">
-                  <div className="relative z-10 mb-5 flex justify-center">
-                    <span className="inline-flex h-14 w-14 items-center justify-center rounded-2xl border border-cyan/30 bg-navy text-cyan shadow-[0_0_28px_rgba(0,209,255,0.14)] transition duration-300 group-hover:scale-110 group-hover:border-cyan/60 group-hover:bg-cyan/10 group-hover:shadow-[0_0_36px_rgba(0,209,255,0.35)]">
+                  <div className="relative z-10 flex shrink-0 flex-col items-center lg:mb-5 lg:justify-center">
+                    <span
+                      className={cn(
+                        "inline-flex items-center justify-center rounded-2xl border border-cyan/30 bg-navy-elevated text-cyan transition duration-300",
+                        "h-[3.25rem] w-[3.25rem] shadow-[0_0_24px_rgba(0,209,255,0.12)]",
+                        "group-hover:scale-105 group-hover:border-cyan/55 group-hover:bg-cyan/10 group-hover:shadow-[0_0_28px_rgba(0,209,255,0.28)]",
+                        "lg:h-14 lg:w-14 lg:bg-navy lg:shadow-[0_0_28px_rgba(0,209,255,0.14)]",
+                        "lg:group-hover:scale-110 lg:group-hover:border-cyan/60 lg:group-hover:shadow-[0_0_36px_rgba(0,209,255,0.35)]",
+                      )}
+                    >
                       <Icon
-                        className="h-6 w-6 transition duration-300 group-hover:-translate-y-0.5"
+                        className="h-5 w-5 transition duration-300 lg:h-6 lg:w-6 lg:group-hover:-translate-y-0.5"
                         aria-hidden="true"
                       />
                     </span>
@@ -97,17 +75,26 @@ export function Process() {
 
                   <article
                     className={cn(
-                      "shine-border flex flex-1 flex-col rounded-2xl border border-fg/10 bg-navy-elevated/70 p-5 text-center transition duration-300",
-                      "group-hover:-translate-y-1 group-hover:border-cyan/30 group-hover:bg-navy-elevated group-hover:shadow-[0_18px_50px_rgba(0,0,0,0.35)]",
+                      "min-w-0 flex-1 rounded-2xl border border-fg/10 bg-navy-elevated/70 p-4 transition duration-300 sm:p-5",
+                      "group-hover:-translate-y-0.5 group-hover:border-cyan/30 group-hover:bg-navy-elevated",
+                      "lg:shine-border lg:flex lg:flex-col lg:p-5 lg:text-center",
+                      "lg:group-hover:-translate-y-1 lg:group-hover:shadow-[0_18px_50px_rgba(0,0,0,0.35)]",
                     )}
                   >
-                    <p className="font-mono text-xs font-semibold tracking-[0.2em] text-cyan">
-                      STEP {step.number}
-                    </p>
+                    <div className="flex items-center gap-2 lg:block">
+                      <span className="font-mono text-xs font-semibold tracking-[0.18em] text-cyan lg:tracking-[0.2em]">
+                        <span className="lg:hidden">{step.number}</span>
+                        <span className="hidden lg:inline">STEP {step.number}</span>
+                      </span>
+                      <span
+                        className="h-px flex-1 bg-gradient-to-r from-cyan/30 to-transparent lg:hidden"
+                        aria-hidden="true"
+                      />
+                    </div>
                     <h3 className="mt-2 text-lg font-semibold tracking-tight text-fg">
                       {step.title}
                     </h3>
-                    <p className="mt-2 text-sm leading-relaxed text-fg/60">
+                    <p className="mt-1.5 text-sm leading-relaxed text-fg/60 lg:mt-2">
                       {step.description}
                     </p>
                   </article>

@@ -1,9 +1,9 @@
 import type { NextConfig } from "next";
-import path from "path";
 
 const nextConfig: NextConfig = {
+  // Pin Turbopack root to this project (avoids ESM __dirname issues in next.config).
   turbopack: {
-    root: path.join(__dirname),
+    root: process.cwd(),
   },
   // Allow public preview tunnels to load the Next.js dev client
   allowedDevOrigins: [
