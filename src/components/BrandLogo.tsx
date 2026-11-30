@@ -20,23 +20,20 @@ export function BrandLogo({
       <Image
         src={siteConfig.assets.logo}
         alt={`${siteConfig.name} logo`}
-        width={160}
-        height={150}
-        quality={100}
+        width={320}
+        height={298}
+        quality={90}
         sizes={sizes}
         priority={priority}
-        unoptimized
         className={cn(shared, "logo-for-dark")}
       />
       <Image
         src={siteConfig.assets.logoLight}
         alt=""
-        width={160}
-        height={150}
-        quality={100}
+        width={320}
+        height={298}
+        quality={90}
         sizes={sizes}
-        priority={priority}
-        unoptimized
         aria-hidden
         className={cn(shared, "logo-for-light absolute inset-0")}
       />

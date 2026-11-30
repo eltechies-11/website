@@ -32,11 +32,11 @@ export const siteConfig = {
   shortDescription:
     "Web, mobile, and custom software development for modern teams.",
   assets: {
-    logo: "/images/logo-mark.png",
-    logoLight: "/images/logo-mark-light.png",
-    heroBanner: "/images/hero-banner-4k.png",
-    heroBannerLight: "/images/hero-banner-light-4k.png",
-    ogImage: "/images/hero-banner-4k.png",
+    logo: "/images/logo-mark.webp",
+    logoLight: "/images/logo-mark-light.webp",
+    heroBanner: "/images/hero-banner.webp",
+    heroBannerLight: "/images/hero-banner-light.webp",
+    ogImage: "/images/og-default.jpg",
   },
   nav: [
     { label: "Home", href: "/#home" },

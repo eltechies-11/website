@@ -14,23 +14,22 @@ export function Hero() {
       aria-label="Hero"
     >
       <div className="hero-banner-shell relative w-full overflow-hidden">
+        {/* Default theme is dark — only this LCP candidate is prioritized. */}
         <Image
           src={assets.heroBanner}
           alt={`${name} — Two minds. One vision. Infinite possibilities.`}
-          width={3840}
-          height={2560}
+          width={1920}
+          height={1280}
           priority
-          unoptimized
           sizes="100vw"
           className="banner-for-dark animate-banner-in h-auto w-full object-contain object-center"
         />
+        {/* Light-theme banner loads on demand; CSS hides it in dark mode. */}
         <Image
           src={assets.heroBannerLight}
           alt=""
           width={1536}
           height={1024}
-          priority
-          unoptimized
           sizes="100vw"
           aria-hidden
           className="banner-for-light animate-banner-in h-auto w-full object-contain object-center"

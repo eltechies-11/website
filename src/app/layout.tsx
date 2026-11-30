@@ -48,9 +48,10 @@ export const metadata: Metadata = {
     images: [
       {
         url: siteConfig.assets.ogImage,
-        width: 1024,
-        height: 408,
-        alt: `${siteConfig.name} brand banner`,
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} — web, mobile, and custom software`,
+        type: "image/jpeg",
       },
     ],
   },
@@ -58,7 +59,14 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${siteConfig.name} | Web, Mobile & Custom Software`,
     description: siteConfig.shortDescription,
-    images: [siteConfig.assets.ogImage],
+    images: [
+      {
+        url: siteConfig.assets.ogImage,
+        width: 1200,
+        height: 630,
+        alt: `${siteConfig.name} — web, mobile, and custom software`,
+      },
+    ],
   },
   robots: {
     index: true,
