@@ -1,5 +1,6 @@
 import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/content/site";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
@@ -101,6 +102,20 @@ export function Portfolio({ standalone = false }: PortfolioProps) {
             );
           })}
         </div>
+
+        {!standalone ? (
+          <Reveal delayMs={120}>
+            <div className="mt-8 flex justify-start sm:mt-10">
+              <Link
+                href={work.homeCta.href}
+                className="inline-flex items-center gap-2 text-sm font-semibold text-cyan transition hover:text-cyan-soft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
+              >
+                {work.homeCta.label}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
+          </Reveal>
+        ) : null}
       </Container>
     </section>
   );

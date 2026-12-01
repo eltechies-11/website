@@ -2,10 +2,10 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { Services } from "@/components/Services";
 import { Portfolio } from "@/components/Portfolio";
-import { Testimonials } from "@/components/Testimonials";
 import { About } from "@/components/About";
 import { Approach } from "@/components/Approach";
 import { Process } from "@/components/Process";
+import { Faq } from "@/components/Faq";
 import { CTA } from "@/components/CTA";
 import { Connect } from "@/components/Connect";
 import { Footer } from "@/components/Footer";
@@ -26,10 +26,10 @@ export default function Home() {
         <Hero />
         <Services />
         <Portfolio />
-        <Testimonials />
         <About />
         <Approach />
         <Process />
+        <Faq />
         <CTA />
         <Connect />
       </main>

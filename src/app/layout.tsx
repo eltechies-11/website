@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { siteConfig } from "@/content/site";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { JsonLd } from "@/components/JsonLd";
 import { themeInitScript } from "@/lib/theme-script";
 import "./globals.css";
 
@@ -20,18 +21,19 @@ const mono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} | Web, Mobile & Custom Software`,
+    default: siteConfig.seoTitle,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
   applicationName: siteConfig.name,
   keywords: [
     "ELtechies",
-    "web development",
-    "app development",
-    "custom software",
-    "IT startup",
-    "software development",
+    "custom software development",
+    "web application development",
+    "mobile app development",
+    "SaaS development",
+    "MVP development",
+    "software development company",
   ],
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
@@ -43,28 +45,28 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: siteConfig.url,
     siteName: siteConfig.name,
-    title: `${siteConfig.name} | Web, Mobile & Custom Software`,
+    title: siteConfig.seoTitle,
     description: siteConfig.description,
     images: [
       {
         url: siteConfig.assets.ogImage,
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} — web, mobile, and custom software`,
+        alt: `${siteConfig.name} — custom software, web, and mobile app development`,
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} | Web, Mobile & Custom Software`,
+    title: siteConfig.seoTitle,
     description: siteConfig.shortDescription,
     images: [
       {
         url: siteConfig.assets.ogImage,
         width: 1200,
         height: 630,
-        alt: `${siteConfig.name} — web, mobile, and custom software`,
+        alt: `${siteConfig.name} — custom software, web, and mobile app development`,
       },
     ],
   },
@@ -97,6 +99,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <JsonLd />
       </head>
       <body className="min-h-full bg-navy font-sans text-foreground antialiased">
         <ThemeProvider>{children}</ThemeProvider>

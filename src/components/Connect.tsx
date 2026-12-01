@@ -104,7 +104,7 @@ export function Connect() {
               idPrefix="sales"
               fallbackEmail={siteConfig.contact.email}
               submitLabel="Send Message"
-              messagePlaceholder="Tell us about your project, timeline, or question."
+              messagePlaceholder="Share project goals, key functionality, timeline expectations, and any constraints."
             />
           </Reveal>
         </div>
