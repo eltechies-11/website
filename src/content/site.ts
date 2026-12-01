@@ -23,14 +23,20 @@ export const siteConfig = {
     },
   ],
   location: {
+    streetAddress:
+      "D/301, Titanium City Center - Corporate Offices, 100 Feet Anand Nagar Road, Jodhpur Village",
     city: "Ahmedabad",
     region: "Gujarat",
-    display: "Ahmedabad, Gujarat",
+    postalCode: "380015",
+    country: "IN",
+    display:
+      "D/301, Titanium City Center - Corporate Offices, 100 Feet Anand Nagar Road, Jodhpur Village, Ahmedabad, Gujarat 380015, India",
   },
   description:
-    "ELtechies is an IT startup that designs and builds web applications, mobile apps, and custom software for teams that need clear thinking and reliable delivery.",
+    "ELtechies builds custom software, web applications, mobile apps, SaaS products, and MVPs for startups and growing businesses. Talk to our team about your next build.",
   shortDescription:
-    "Web, mobile, and custom software development for modern teams.",
+    "Custom software, web apps, mobile products, SaaS, and MVPs for startups and growing businesses.",
+  seoTitle: "ELtechies | Custom Software, Web & Mobile App Development",
   assets: {
     logo: "/images/logo-mark.webp",
     logoLight: "/images/logo-mark-light.webp",
@@ -47,55 +53,71 @@ export const siteConfig = {
     { label: "Contact", href: "/#contact" },
   ],
   hero: {
-    eyebrow: "Web · Mobile · Custom Software",
-    headline: "Software built carefully for the way you work.",
+    eyebrow: "Custom Software · Web · Mobile · SaaS · MVP",
+    headline:
+      "Custom software, web apps, and mobile products built for real business workflows.",
     support:
-      "We design and develop web platforms, mobile apps, and custom software—helping teams turn ideas into reliable digital products.",
-    primaryCta: { label: "Let's Talk", href: "/#contact" },
+      "We help startups and growing companies design, build, and launch custom software, web applications, mobile apps, SaaS products, and MVPs—with clear communication and dependable delivery.",
+    primaryCta: { label: "Discuss your project", href: "/#contact" },
     secondaryCta: { label: "View Portfolio", href: "/portfolio" },
   },
   services: [
     {
-      id: "web",
-      title: "Web Development",
-      description:
-        "Fast, accessible websites and web apps with clean architecture and maintainable code.",
-      icon: "globe" as const,
-    },
-    {
-      id: "app",
-      title: "App Development",
-      description:
-        "Mobile experiences that feel native, stay performant, and support real user workflows.",
-      icon: "smartphone" as const,
-    },
-    {
-      id: "software",
+      id: "custom-software",
       title: "Custom Software Development",
       description:
-        "Purpose-built systems tailored to your processes—without unnecessary complexity.",
+        "Purpose-built systems for your operations—internal tools, portals, and workflows that match how your team actually works.",
       icon: "code" as const,
     },
     {
-      id: "cloud",
-      title: "Cloud & DevOps",
+      id: "web-application",
+      title: "Web Application Development",
       description:
-        "Deployment, environments, and tooling that keep releases predictable and infrastructure steady.",
-      icon: "cloud" as const,
+        "Web platforms and business applications with clear architecture, maintainable code, and interfaces built around real tasks.",
+      icon: "globe" as const,
+    },
+    {
+      id: "mobile-app",
+      title: "Mobile App Development",
+      description:
+        "iOS and Android apps focused on performance and usable flows—from customer-facing products to role-based team tools.",
+      icon: "smartphone" as const,
+    },
+    {
+      id: "saas",
+      title: "SaaS Development",
+      description:
+        "Multi-user product foundations—accounts, core workflows, and admin tooling—shaped for software you can iterate on after launch.",
+      icon: "layers" as const,
     },
     {
       id: "ai",
-      title: "AI / ML Solutions",
+      title: "AI Development",
       description:
-        "Practical automation and intelligence layered into products where they create clear value.",
+        "Practical AI features where they reduce manual work or improve decisions—integrated into products only when the value is clear.",
       icon: "cpu" as const,
+    },
+    {
+      id: "cloud-devops",
+      title: "Cloud & DevOps",
+      description:
+        "Environments, deployments, and release tooling that keep shipping predictable as your product grows.",
+      icon: "cloud" as const,
+    },
+    {
+      id: "mvp",
+      title: "MVP Development",
+      description:
+        "Focused first versions that test your idea with real users—scoped tightly so you can learn, refine, and expand with confidence.",
+      icon: "rocket" as const,
     },
   ],
   work: {
     eyebrow: "Portfolio",
-    title: "Products we've designed and shipped.",
+    title: "Live products we've designed and shipped.",
     description:
-      "A selection of live mobile apps and web experiences—from sports platforms and social products to wellness and personal development.",
+      "A short preview of real apps and websites in market—open any project for the live site or store listing, or browse the full portfolio.",
+    homeCta: { label: "View full portfolio", href: "/portfolio" },
     pageTitle: "Products we've designed and shipped.",
     pageSupport:
       "Browse live apps and websites we've built—open any project for the website or store listing.",
@@ -175,52 +197,12 @@ export const siteConfig = {
       },
     ],
   },
-  testimonials: {
-    eyebrow: "Testimonials",
-    title: "What partners say after we ship.",
-    description:
-      "Feedback from founders and operators we’ve worked with—focused on delivery, communication, and software that stays usable.",
-    items: [
-      {
-        id: "ananya",
-        quote:
-          "ELtechies didn’t just build screens—they helped us define the workflow first. The operations portal finally matches how our team actually works day to day.",
-        name: "Ananya Mehta",
-        role: "Head of Operations",
-        company: "Northline Logistics",
-      },
-      {
-        id: "daniel",
-        quote:
-          "Clear updates, sensible trade-offs, and a mobile app our patients could use without training. That’s rare. We felt like we had a product partner, not a ticket queue.",
-        name: "Daniel Okonkwo",
-        role: "Product Lead",
-        company: "Haven Care Clinics",
-      },
-      {
-        id: "priya",
-        quote:
-          "Our billing process used to live in someone’s head. Now it’s documented in software we understand. Launch was calm, and support after go-live has been solid.",
-        name: "Priya Shah",
-        role: "Finance Director",
-        company: "Ledgerly Finance",
-      },
-      {
-        id: "marcus",
-        quote:
-          "They kept the AI work practical. We got alerts that store managers trust—and a dashboard that doesn’t need a weekly explanation from IT.",
-        name: "Marcus Ellison",
-        role: "VP Retail Systems",
-        company: "Orbit Retail Group",
-      },
-    ],
-  },
   about: {
     eyebrow: "About ELtechies",
-    title: "A focused technology partner for thoughtful product work.",
+    title: "A software development company for product and business teams.",
     paragraphs: [
-      "ELtechies is a new IT startup built around a simple idea: good software comes from clear requirements, careful engineering, and honest communication.",
-      "We help startups and growing teams design, build, and ship digital products—preferring solutions that stay understandable long after launch.",
+      "ELtechies designs and builds custom software, web applications, mobile apps, SaaS products, and MVPs. We work with startups and growing companies that need clear requirements, careful engineering, and straightforward communication.",
+      "Based in Ahmedabad, Gujarat, we help teams turn product ideas into dependable digital systems—preferring solutions that stay understandable and maintainable after launch.",
     ],
     mission:
       "To turn ambitious ideas into dependable software through craft, clarity, and long-term thinking.",
@@ -230,24 +212,24 @@ export const siteConfig = {
     title: "How we approach every engagement.",
     items: [
       {
-        title: "Clear engineering",
+        title: "Workflows before code",
         description:
-          "We favor readable architecture, sensible defaults, and code that future you can maintain.",
+          "We start by understanding how your team works—goals, constraints, and day-to-day tasks—so the product fits the business, not the other way around.",
       },
       {
-        title: "User-focused design",
+        title: "Clear milestones",
         description:
-          "Interfaces are planned around real tasks—so products feel intuitive, not decorative.",
+          "Scope, priorities, and next steps are agreed in plain language, with regular demos so you always know what is shipping and why.",
       },
       {
-        title: "Transparent communication",
+        title: "Maintainable architecture",
         description:
-          "You always know what we’re building, why it matters, and what comes next.",
+          "We favor readable structure and sensible defaults so the software remains workable as features grow and teams change.",
       },
       {
-        title: "Built to scale",
+        title: "Practical AI when it helps",
         description:
-          "We design for today’s scope while leaving room for tomorrow’s growth.",
+          "We add AI features only where they reduce manual work or improve decisions—not as decoration for the roadmap.",
       },
     ],
   },
@@ -286,17 +268,50 @@ export const siteConfig = {
       },
     ],
   },
-  cta: {
-    title: "Have an idea or project in mind?",
+  faq: {
+    eyebrow: "FAQ",
+    title: "Common questions before you get in touch.",
     description:
-      "Let’s discuss how we can turn it into a reliable digital product.",
-    button: { label: "Start a Conversation", href: "/#contact" },
+      "Short answers to help you decide whether to start a project conversation.",
+    items: [
+      {
+        question: "What types of software projects does ELtechies develop?",
+        answer:
+          "We develop custom software, web applications, mobile apps, SaaS products, MVPs, and related cloud or DevOps work that supports those products.",
+      },
+      {
+        question: "Do you develop SaaS products and MVPs?",
+        answer:
+          "Yes. SaaS development and MVP development are core services—whether you need a focused first release or a multi-user product foundation you can iterate on.",
+      },
+      {
+        question: "How does a software development engagement begin?",
+        answer:
+          "Share a short note about your goals, required functionality, timeline, and constraints. We review the enquiry and reply with practical next steps for discussion.",
+      },
+      {
+        question: "Can businesses outside India discuss projects with ELtechies?",
+        answer:
+          "Yes. You can contact us from outside India to discuss a software project. We communicate in English and coordinate by email, phone, or WhatsApp.",
+      },
+      {
+        question: "What information should I share before discussing a project?",
+        answer:
+          "The more context you can share, the better: project goals, key features, users or roles involved, timeline expectations, and any technical or business constraints you already know.",
+      },
+    ],
+  },
+  cta: {
+    title: "Ready to discuss your software project?",
+    description:
+      "Tell us what you want to build. We’ll reply with clear next steps for a project conversation.",
+    button: { label: "Discuss your project", href: "/#contact" },
   },
   contact: {
     eyebrow: "Contact",
     title: "Tell us what you’re building.",
     description:
-      "Share a short note about your project. Our sales team will reply as soon as we can.",
+      "Share your project goals, required functionality, timeline expectations, and any constraints we should know. Our sales team will reply as soon as we can.",
     email: "sales@eltechies.com",
   },
   careers: {
@@ -351,7 +366,7 @@ export const siteConfig = {
   },
   footer: {
     blurb:
-      "ELtechies builds web, mobile, and custom software with clarity and care.",
+      "ELtechies builds custom software, web apps, mobile products, SaaS, and MVPs with clarity and care.",
   },
 } as const;
 

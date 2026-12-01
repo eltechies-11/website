@@ -38,10 +38,10 @@ export function Header() {
       "home",
       "services",
       "work",
-      "testimonials",
       "about",
       "approach",
       "process",
+      "faq",
       "contact",
     ];
     const elements = sectionIds
@@ -57,9 +57,7 @@ export function Header() {
           const href = `#${visible.target.id}`;
           if (["#home", "#services", "#work", "#about", "#contact"].includes(href)) {
             setActiveSection(href);
-          } else if (href === "#testimonials") {
-            setActiveSection("#work");
-          } else if (href === "#approach" || href === "#process") {
+          } else if (href === "#approach" || href === "#process" || href === "#faq") {
             setActiveSection("#about");
           }
         }
@@ -128,7 +126,7 @@ export function Header() {
           ))}
           <ThemeToggle className="ml-1 lg:ml-2" />
           <Button href="/#contact" size="md" className="ml-1 lg:ml-2">
-            Let&apos;s Talk
+            Discuss your project
           </Button>
         </nav>
 
@@ -179,7 +177,7 @@ export function Header() {
             onClick={closeMenu}
             tabIndex={open ? 0 : -1}
           >
-            Let&apos;s Talk
+            Discuss your project
           </Button>
         </nav>
       </div>
