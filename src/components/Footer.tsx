@@ -26,9 +26,9 @@ export function Footer() {
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-fg/55">
               {siteConfig.footer.blurb}
             </p>
-            <p className="mt-4 inline-flex items-center gap-2 text-sm text-fg/55">
-              <MapPin className="h-4 w-4 text-cyan" aria-hidden="true" />
-              {siteConfig.location.display}
+            <p className="mt-4 inline-flex items-start gap-2 text-sm leading-relaxed text-fg/55">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-cyan" aria-hidden="true" />
+              <span>{siteConfig.location.display}</span>
             </p>
           </div>
 

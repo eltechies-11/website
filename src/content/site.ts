@@ -23,10 +23,14 @@ export const siteConfig = {
     },
   ],
   location: {
+    streetAddress:
+      "D/301, Titanium City Center - Corporate Offices, 100 Feet Anand Nagar Road, Jodhpur Village",
     city: "Ahmedabad",
     region: "Gujarat",
-    display: "Ahmedabad, Gujarat",
+    postalCode: "380015",
     country: "IN",
+    display:
+      "D/301, Titanium City Center - Corporate Offices, 100 Feet Anand Nagar Road, Jodhpur Village, Ahmedabad, Gujarat 380015, India",
   },
   description:
     "ELtechies builds custom software, web applications, mobile apps, SaaS products, and MVPs for startups and growing businesses. Talk to our team about your next build.",
