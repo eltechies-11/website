@@ -22,7 +22,9 @@ export function Header() {
   const [activeSection, setActiveSection] = useState("#home");
   const onCareers = pathname === "/careers";
   const onPortfolio = pathname === "/portfolio";
-  const onStandalonePage = onCareers || onPortfolio;
+  const onServices =
+    pathname === "/services" || pathname.startsWith("/services/");
+  const onStandalonePage = onCareers || onPortfolio || onServices;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 16);
@@ -82,6 +84,13 @@ export function Header() {
     if (href === "/careers") return onCareers;
     if (href === "/portfolio") {
       return onPortfolio || (!onStandalonePage && activeSection === "#work");
+    }
+    if (href === "/services" || href.startsWith("/services/")) {
+      return onServices;
+    }
+    // Homepage "Services" still points at /#services until the hub ships
+    if (href === "/#services" && onServices) {
+      return true;
     }
     if (onStandalonePage) return false;
     return sectionFromHashHref(href) === activeSection;
