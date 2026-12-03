@@ -2,6 +2,7 @@ import { MapPin, MessageCircle, Phone } from "lucide-react";
 import { siteConfig } from "@/content/site";
 import { BrandLogo } from "@/components/BrandLogo";
 import { Container } from "@/components/ui/Container";
+import { HashAwareLink } from "@/components/ui/HashAwareLink";
 
 export function Footer() {
   const year = new Date().getFullYear();
@@ -11,7 +12,7 @@ export function Footer() {
       <Container>
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1.2fr]">
           <div>
-            <a
+            <HashAwareLink
               href="/#home"
               className="inline-flex items-center gap-3 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
             >
@@ -22,7 +23,7 @@ export function Footer() {
                   techies
                 </span>
               </span>
-            </a>
+            </HashAwareLink>
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-fg/55">
               {siteConfig.footer.blurb}
             </p>
@@ -39,12 +40,12 @@ export function Footer() {
             <ul className="mt-4 space-y-2">
               {siteConfig.nav.map((item) => (
                 <li key={item.href}>
-                  <a
+                  <HashAwareLink
                     href={item.href}
                     className="text-sm text-fg/70 transition hover:text-cyan focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
                   >
                     {item.label}
-                  </a>
+                  </HashAwareLink>
                 </li>
               ))}
             </ul>

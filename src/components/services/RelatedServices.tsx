@@ -4,6 +4,7 @@ import type { ServiceSlug } from "@/content/services/types";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { HashAwareLink } from "@/components/ui/HashAwareLink";
 
 type RelatedServicesProps = {
   slugs: ServiceSlug[];
@@ -61,7 +62,7 @@ export function RelatedServices({ slugs }: RelatedServicesProps) {
           </Reveal>
 
           <Reveal delayMs={(related.length + 1) * 60} className="h-full">
-            <Link
+            <HashAwareLink
               href="/#contact"
               className="group flex h-full flex-col rounded-2xl border border-fg/10 bg-navy-elevated/70 p-5 transition duration-300 hover:-translate-y-1 hover:border-cyan/30 hover:bg-navy-elevated focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-navy sm:p-6"
             >
@@ -74,7 +75,7 @@ export function RelatedServices({ slugs }: RelatedServicesProps) {
               <p className="mt-4 text-sm font-medium text-cyan transition group-hover:text-cyan-soft">
                 Discuss your project →
               </p>
-            </Link>
+            </HashAwareLink>
           </Reveal>
         </div>
       </Container>

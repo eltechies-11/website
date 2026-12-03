@@ -1,5 +1,8 @@
+"use client";
+
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 import { cn } from "@/lib/utils";
+import { handleInPageHashClick } from "@/lib/hash-navigation";
 
 type ButtonVariant = "primary" | "secondary" | "ghost";
 type ButtonSize = "md" | "lg";
@@ -51,9 +54,17 @@ export function Button({
   );
 
   if ("href" in props && props.href) {
-    const { href, ...rest } = props;
+    const { href, onClick, ...rest } = props;
     return (
-      <a href={href} className={classes} {...rest}>
+      <a
+        href={href}
+        className={classes}
+        onClick={(event) => {
+          handleInPageHashClick(event, href);
+          onClick?.(event);
+        }}
+        {...rest}
+      >
         {children}
       </a>
     );

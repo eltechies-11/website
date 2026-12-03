@@ -68,6 +68,9 @@ export const siteConfig = {
       description:
         "Purpose-built systems for your operations—internal tools, portals, and workflows that match how your team actually works.",
       icon: "code" as const,
+      // Detail page shipped in Phase 3C Stages 1–2
+      href: "/services/custom-software-development",
+      ctaLabel: "View this service →",
     },
     {
       id: "web-application",

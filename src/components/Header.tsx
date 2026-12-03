@@ -8,6 +8,7 @@ import { BrandLogo } from "@/components/BrandLogo";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
+import { handleInPageHashClick } from "@/lib/hash-navigation";
 import { cn } from "@/lib/utils";
 
 function sectionFromHashHref(href: string) {
@@ -109,7 +110,10 @@ export function Header() {
         <a
           href="/#home"
           className="group relative flex items-center rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-navy"
-          onClick={closeMenu}
+          onClick={(event) => {
+            handleInPageHashClick(event, "/#home");
+            closeMenu();
+          }}
         >
           <BrandLogo priority className="transition duration-300 group-hover:scale-[1.03]" />
           <span className="ml-3 text-xl font-semibold leading-none tracking-tight text-fg sm:text-2xl">
@@ -125,6 +129,9 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
+              onClick={(event) => {
+                handleInPageHashClick(event, item.href);
+              }}
               className={cn(
                 "rounded-md px-2.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan focus-visible:ring-offset-2 focus-visible:ring-offset-navy lg:px-3",
                 isActive(item.href) ? "text-cyan" : "text-fg/70 hover:text-fg",
@@ -167,7 +174,10 @@ export function Header() {
             <a
               key={item.href}
               href={item.href}
-              onClick={closeMenu}
+              onClick={(event) => {
+                handleInPageHashClick(event, item.href);
+                closeMenu();
+              }}
               tabIndex={open ? 0 : -1}
               className={cn(
                 "rounded-lg px-3 py-3 text-base font-medium transition-colors",
