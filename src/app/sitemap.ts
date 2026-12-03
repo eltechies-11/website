@@ -11,6 +11,8 @@ const publicRoutes: Array<{
   path: string;
 }> = [
   { path: "/" },
+  { path: "/services" },
+  { path: "/services/custom-software-development" },
   { path: "/portfolio" },
   { path: "/careers" },
 ];

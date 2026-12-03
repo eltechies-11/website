@@ -37,6 +37,63 @@ export type ServiceCtaContent = {
   buttonHref?: string;
 };
 
+/** First-release hub card — detail link only when the page exists in the registry */
+export type ServicesHubCard = {
+  slug: ServiceSlug;
+  title: string;
+  description: string;
+};
+
+export type ServicesHubCapability = {
+  title: string;
+  description: string;
+};
+
+export type ServicesHubContent = {
+  seoTitle: string;
+  metaDescription: string;
+  eyebrow: string;
+  h1: string;
+  intro: string;
+  services: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    cards: ServicesHubCard[];
+  };
+  additionalCapabilities: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    items: ServicesHubCapability[];
+  };
+  remoteWork: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    points: string[];
+  };
+  engagement: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    options: Array<{ title: string; description: string }>;
+  };
+  proof: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    portfolioLabel: string;
+    portfolioHref: string;
+  };
+  faqs: ServiceFaqItem[];
+  faqHeading: {
+    title: string;
+    description: string;
+  };
+  cta: ServiceCtaContent;
+};
+
 export type ServicePageContent = {
   slug: ServiceSlug;
   /** Short name for cards and related links */

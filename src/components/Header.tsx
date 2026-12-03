@@ -89,10 +89,6 @@ export function Header() {
     if (href === "/services" || href.startsWith("/services/")) {
       return onServices;
     }
-    // Homepage "Services" still points at /#services until the hub ships
-    if (href === "/#services" && onServices) {
-      return true;
-    }
     if (onStandalonePage) return false;
     return sectionFromHashHref(href) === activeSection;
   };

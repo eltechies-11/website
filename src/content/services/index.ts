@@ -1,4 +1,5 @@
 import { customSoftwareDevelopment } from "./custom-software-development";
+import { servicesHub } from "./hub";
 import type { ServicePageContent, ServiceSlug } from "./types";
 
 /**
@@ -17,6 +18,10 @@ export function getServiceSlugs(): ServiceSlug[] {
   return Object.keys(serviceRegistry) as ServiceSlug[];
 }
 
+export function hasServicePage(slug: ServiceSlug): boolean {
+  return Boolean(serviceRegistry[slug]);
+}
+
 export function getRelatedServices(
   slugs: ServiceSlug[],
 ): ServicePageContent[] {
@@ -25,4 +30,11 @@ export function getRelatedServices(
     .filter((service): service is ServicePageContent => Boolean(service));
 }
 
-export type { ServicePageContent, ServiceSlug, ServiceFaqItem } from "./types";
+export { servicesHub };
+
+export type {
+  ServicePageContent,
+  ServiceSlug,
+  ServiceFaqItem,
+  ServicesHubContent,
+} from "./types";
