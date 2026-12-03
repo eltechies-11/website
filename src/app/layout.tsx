@@ -94,6 +94,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${sans.variable} ${mono.variable} dark h-full scroll-smooth`}
       suppressHydrationWarning
     >
