@@ -78,6 +78,8 @@ export const siteConfig = {
       description:
         "Web platforms and business applications with clear architecture, maintainable code, and interfaces built around real tasks.",
       icon: "globe" as const,
+      href: "/services/web-application-development",
+      ctaLabel: "View this service →",
     },
     {
       id: "mobile-app",
@@ -85,6 +87,8 @@ export const siteConfig = {
       description:
         "iOS and Android apps focused on performance and usable flows—from customer-facing products to role-based team tools.",
       icon: "smartphone" as const,
+      href: "/services/mobile-app-development",
+      ctaLabel: "View this service →",
     },
     {
       id: "saas",
@@ -92,6 +96,8 @@ export const siteConfig = {
       description:
         "Multi-user product foundations—accounts, core workflows, and admin tooling—shaped for software you can iterate on after launch.",
       icon: "layers" as const,
+      href: "/services/saas-development",
+      ctaLabel: "View this service →",
     },
     {
       id: "ai",
@@ -99,6 +105,8 @@ export const siteConfig = {
       description:
         "Practical AI features where they reduce manual work or improve decisions—integrated into products only when the value is clear.",
       icon: "cpu" as const,
+      href: "/services/ai-development",
+      ctaLabel: "View this service →",
     },
     {
       id: "cloud-devops",
@@ -106,6 +114,7 @@ export const siteConfig = {
       description:
         "Environments, deployments, and release tooling that keep shipping predictable as your product grows.",
       icon: "cloud" as const,
+      // No dedicated detail page in this release — keep Contact CTA
     },
     {
       id: "mvp",
@@ -113,6 +122,8 @@ export const siteConfig = {
       description:
         "Focused first versions that test your idea with real users—scoped tightly so you can learn, refine, and expand with confidence.",
       icon: "rocket" as const,
+      href: "/services/mvp-development",
+      ctaLabel: "View this service →",
     },
   ],
   work: {

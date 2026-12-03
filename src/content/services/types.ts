@@ -129,6 +129,11 @@ export type ServicePageContent = {
     paragraphs: string[];
   };
   faqs: ServiceFaqItem[];
+  /** Optional FAQ section heading; falls back to ServiceFaq defaults when omitted */
+  faqHeading?: {
+    title: string;
+    description: string;
+  };
   /** Related service slugs — links render only when that page exists in the registry */
   relatedSlugs: ServiceSlug[];
   cta: ServiceCtaContent;

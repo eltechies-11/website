@@ -16,8 +16,8 @@ export const servicesHub: ServicesHubContent = {
   services: {
     eyebrow: "Capabilities",
     title: "What we help you build",
-    description:
-      "Browse the services we focus on for product and business teams. Open a published service page for deeper detail, or contact us if you are still deciding which path fits.",
+      description:
+      "Browse the services we focus on for product and business teams. Open a service page for deeper detail, or contact us if you are still deciding which path fits.",
     cards: [
       {
         slug: "custom-software-development",

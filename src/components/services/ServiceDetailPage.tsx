@@ -22,7 +22,11 @@ export function ServiceDetailPage({ content }: ServiceDetailPageProps) {
       />
       <ServiceSections content={content} />
       <RelatedServices slugs={content.relatedSlugs} />
-      <ServiceFaq items={content.faqs} />
+      <ServiceFaq
+        items={content.faqs}
+        title={content.faqHeading?.title}
+        description={content.faqHeading?.description}
+      />
       <ServiceCta cta={content.cta} />
     </ServicePageShell>
   );
